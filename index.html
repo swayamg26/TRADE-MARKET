@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Trading Strategies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(15, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: #e0e0e0;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 5% 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* News Trading Section */
+        .news-trading-section {
+            max-width: 1400px;
+            margin: 3rem auto 4rem;
+            padding: 0 5%;
+        }
+
+        .news-container {
+            background: rgba(26, 26, 46, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+        }
+
+        .news-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .news-subtitle {
+            text-align: center;
+            color: #a0a0a0;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .news-card {
+            background: rgba(15, 15, 30, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .news-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        .news-card.breaking {
+            border-color: rgba(239, 68, 68, 0.5);
+            background: rgba(15, 15, 30, 0.95);
+        }
+
+        .news-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: linear-gradient(45deg, #ef4444, #dc2626);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        .news-badge.hot {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .news-headline {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .news-time {
+            color: #6b7280;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .news-excerpt {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .news-impact {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .impact-label {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+        }
+
+        .impact-high {
+            color: #10b981;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .impact-medium {
+            color: #f59e0b;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .impact-low {
+            color: #6b7280;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .news-tickers {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .ticker {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .view-more-news {
+            display: block;
+            margin: 0 auto;
+            padding: 0.9rem 2rem;
+            background: transparent;
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            color: #3b82f6;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .view-more-news:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Search Section */
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem 1.5rem;
+            background: rgba(26, 26, 46, 0.8);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #3b82f6;
+        }
+
+        .generate-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #3b82f6, #2563eb);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Results Section */
+        .results-section {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 5%;
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-card {
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .result-card h3 {
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .stock-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .detail-item {
+            padding: 0.5rem 0;
+        }
+
+        .detail-label {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .detail-value {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        .positive {
+            color: #10b981;
+        }
+
+        .negative {
+            color: #ef4444;
+        }
+
+        .chart-placeholder {
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .ai-strategy {
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .ai-strategy h3 {
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .strategy-content {
+            line-height: 1.8;
+            color: #d0d0d0;
+        }
+
+        /* Popular Strategies */
+        .strategies-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #e0e0e0;
+        }
+
+        .strategies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .strategy-card {
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .strategy-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .strategy-card h3 {
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .strategy-card p {
+            color: #a0a0a0;
+            line-height: 1.6;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid rgba(59, 130, 246, 0.3);
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(15, 15, 30, 0.98);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-input {
+                min-width: 100%;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .strategies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">📈 TradeAI</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#strategies">Strategies</a></li>
+                <li><a href="#ai-analysis">AI Analysis</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>AI-Powered Trading Strategies</h1>
+        <p>Harness the power of artificial intelligence to analyze stocks and generate personalized trading strategies tailored to your investment goals.</p>
+    </section>
+
+    <!-- News Trading Section -->
+    <section class="news-trading-section">
+        <div class="news-container">
+            <h2 class="news-title">📰 Market News & Trading Signals</h2>
+            <p class="news-subtitle">Stay ahead with real-time market-moving news and instant trading opportunities</p>
+            
+            <div class="news-grid">
+                <div class="news-card breaking">
+                    <div class="news-badge">BREAKING</div>
+                    <h3 class="news-headline">Fed Signals Potential Rate Cut in Q4</h3>
+                    <p class="news-time">5 minutes ago</p>
+                    <p class="news-excerpt">Federal Reserve hints at dovish stance, potentially benefiting growth stocks and tech sector...</p>
+                    <div class="news-impact">
+                        <span class="impact-label">Market Impact:</span>
+                        <span class="impact-high">HIGH ↑</span>
+                    </div>
+                    <div class="news-tickers">
+                        <span class="ticker">SPY</span>
+                        <span class="ticker">QQQ</span>
+                        <span class="ticker">AAPL</span>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-badge hot">HOT</div>
+                    <h3 class="news-headline">Major Tech Earnings Beat Expectations</h3>
+                    <p class="news-time">32 minutes ago</p>
+                    <p class="news-excerpt">Leading technology companies report stronger-than-expected quarterly results...</p>
+                    <div class="news-impact">
+                        <span class="impact-label">Market Impact:</span>
+                        <span class="impact-medium">MEDIUM ↑</span>
+                    </div>
+                    <div class="news-tickers">
+                        <span class="ticker">MSFT</span>
+                        <span class="ticker">GOOGL</span>
+                        <span class="ticker">NVDA</span>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <h3 class="news-headline">Oil Prices Surge on Supply Concerns</h3>
+                    <p class="news-time">1 hour ago</p>
+                    <p class="news-excerpt">Crude oil jumps 3% as geopolitical tensions raise supply disruption fears...</p>
+                    <div class="news-impact">
+                        <span class="impact-label">Market Impact:</span>
+                        <span class="impact-medium">MEDIUM ↑</span>
+                    </div>
+                    <div class="news-tickers">
+                        <span class="ticker">XOM</span>
+                        <span class="ticker">CVX</span>
+                        <span class="ticker">USO</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="view-more-news">View All Market News →</button>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" class="search-input" id="stockInput" placeholder="Enter stock name (e.g., Reliance, Apple, TSLA)">
+            <button class="generate-btn" id="generateBtn">Generate Strategy</button>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p style="margin-top: 1rem; color: #a0a0a0;">Analyzing market data...</p>
+    </div>
+
+    <!-- Results Section -->
+    <div class="results-section" id="resultsSection">
+        <div class="results-grid">
+            <div class="result-card">
+                <h3>Stock Details</h3>
+                <div class="stock-details" id="stockDetails">
+                    <div class="detail-item">
+                        <div class="detail-label">Company</div>
+                        <div class="detail-value" id="companyName">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Current Price</div>
+                        <div class="detail-value" id="currentPrice">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Change</div>
+                        <div class="detail-value" id="priceChange">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Volume</div>
+                        <div class="detail-value" id="volume">-</div>
+                    </div>
+                </div>
+            </div>
+            <div class="result-card">
+                <h3>Key Metrics</h3>
+                <div class="stock-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Market Cap</div>
+                        <div class="detail-value" id="marketCap">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">P/E Ratio</div>
+                        <div class="detail-value" id="peRatio">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">52W High</div>
+                        <div class="detail-value" id="high52w">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">52W Low</div>
+                        <div class="detail-value" id="low52w">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart Placeholder -->
+        <div class="chart-placeholder" id="chartPlaceholder">
+            📊 Candlestick chart will be displayed here (integrate TradingView widget or Chart.js)
+        </div>
+
+        <!-- AI Generated Strategy -->
+        <div class="ai-strategy">
+            <h3>🤖 AI-Generated Trading Strategy</h3>
+            <div class="strategy-content" id="strategyContent">
+                Click "Generate Strategy" to get AI-powered insights and recommendations.
+            </div>
+        </div>
+    </div>
+
+    <!-- Popular Strategies Section -->
+    <section class="strategies-section" id="strategies">
+        <h2 class="section-title">Popular Trading Strategies</h2>
+        <div class="strategies-grid">
+            <div class="strategy-card">
+                <div class="strategy-icon">📈</div>
+                <h3>Swing Trading</h3>
+                <p>Capture medium-term price movements by holding positions for several days to weeks. Ideal for traders who can't monitor the market constantly.</p>
+            </div>
+            <div class="strategy-card">
+                <div class="strategy-icon">⚡</div>
+                <h3>Scalping</h3>
+                <p>Execute numerous trades throughout the day to profit from small price changes. Requires quick decision-making and constant market monitoring.</p>
+            </div>
+            <div class="strategy-card">
+                <div class="strategy-icon">🎯</div>
+                <h3>Long-term Investing</h3>
+                <p>Build wealth over time by holding quality stocks for years. Focus on fundamental analysis and company growth potential.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Generate strategy functionality
+        const generateBtn = document.getElementById('generateBtn');
+        const stockInput = document.getElementById('stockInput');
+        const loading = document.getElementById('loading');
+        const resultsSection = document.getElementById('resultsSection');
+
+        generateBtn.addEventListener('click', () => {
+            const stockName = stockInput.value.trim();
+            
+            if (!stockName) {
+                alert('Please enter a stock name');
+                return;
+            }
+
+            // Show loading
+            loading.classList.add('active');
+            resultsSection.classList.remove('active');
+
+            // Simulate API call with demo data
+            setTimeout(() => {
+                loading.classList.remove('active');
+                resultsSection.classList.add('active');
+                
+                // Populate demo data
+                document.getElementById('companyName').textContent = stockName.toUpperCase();
+                document.getElementById('currentPrice').textContent = '$' + (Math.random() * 1000 + 100).toFixed(2);
+                
+                const change = (Math.random() * 10 - 5).toFixed(2);
+                const changeElement = document.getElementById('priceChange');
+                changeElement.textContent = (change > 0 ? '+' : '') + change + '%';
+                changeElement.className = 'detail-value ' + (change > 0 ? 'positive' : 'negative');
+                
+                document.getElementById('volume').textContent = (Math.random() * 10000000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                document.getElementById('marketCap').textContent = '$' + (Math.random() * 100 + 50).toFixed(2) + 'B';
+                document.getElementById('peRatio').textContent = (Math.random() * 30 + 10).toFixed(2);
+                document.getElementById('high52w').textContent = '$' + (Math.random() * 1200 + 150).toFixed(2);
+                document.getElementById('low52w').textContent = '$' + (Math.random() * 800 + 50).toFixed(2);
+                
+                // Generate AI strategy
+                document.getElementById('strategyContent').innerHTML = `
+                    <p><strong>Analysis for ${stockName.toUpperCase()}:</strong></p>
+                    <p>Based on current market conditions and technical indicators, here's our AI-generated recommendation:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Entry Point:</strong> Consider entering around current price levels with strong support nearby.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Stop Loss:</strong> Set at ${(Math.random() * 5 + 3).toFixed(1)}% below entry to manage risk.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Target:</strong> Initial target at ${(Math.random() * 10 + 5).toFixed(1)}% profit with trailing stop.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Time Horizon:</strong> ${['2-4 weeks', '1-3 months', '3-6 months'][Math.floor(Math.random() * 3)]}</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Risk Level:</strong> ${ ['Low', 'Medium', 'Medium-High'][Math.floor(Math.random() * 3)]}</li>
+                    </ul>
+                    <p style="margin-top: 1rem; font-style: italic; color: #a0a0a0;">Note: This is a demo. Integrate with real AI models and APIs for actual trading recommendations.</p>
+                `;
+
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 2000);
+        });
+
+        // Allow Enter key to trigger search
+        stockInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                generateBtn.click();
+            }
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        // View more news button
+        document.querySelector('.view-more-news').addEventListener('click', () => {
+            alert('Loading more market news...\n\nIntegrate with news APIs like:\n- NewsAPI\n- Finnhub News\n- Alpha Vantage News\n- Benzinga\n- Bloomberg API');
+        });
+
+        // News card click handlers
+        document.querySelectorAll('.news-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const headline = card.querySelector('.news-headline').textContent;
+                alert(`Opening full article: "${headline}"\n\nThis would open the complete news article with detailed analysis and trading implications.`);
+            });
+        });
+    </script>
+</body>
+</html>
